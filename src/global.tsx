@@ -1,9 +1,13 @@
 import { Button, message, notification } from 'antd';
 import { useIntl } from 'umi';
 import defaultSettings from '../config/defaultSettings';
+import { initializeSampleData } from './utils/initNhanVienData';
 
 const { pwa } = defaultSettings;
 const isHttps = document.location.protocol === 'https:';
+
+// Initialize sample data for NhanVien management
+initializeSampleData();
 
 // if pwa is true
 if (pwa) {

@@ -396,7 +396,7 @@ const TableBase = (props: TableBaseProps) => {
 			})
 			.flat();
 		// Handle Filter in columns
-		Object.entries(fil).map(([field, values]) => {
+		Object.entries(fil).forEach(([field, values]) => {
 			// Field từ table => nếu dataIndex là Array => field1.subfield
 			const dataIndex = field.includes('.') ? field.split('.') : field;
 			const col = allColumns.find((item) => JSON.stringify(item.dataIndex) === JSON.stringify(dataIndex));
@@ -481,7 +481,11 @@ const TableBase = (props: TableBaseProps) => {
 						<ButtonExtend
 							size={props?.otherProps?.size}
 							icon={<ReloadOutlined />}
-							onClick={() => getData(params)}
+							onClick={() => {
+								setFilters(initFilter);
+								setPage(1);
+								getData(params);
+							}}
 							loading={loading}
 							tooltip='Tải lại dữ liệu'
 						>
@@ -565,7 +569,6 @@ const TableBase = (props: TableBaseProps) => {
 										) : null}
 									</>
 								) : null}
-								<span>Tổng số: {tongSo}</span>
 							</Space>
 						),
 					}}
